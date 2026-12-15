@@ -83,6 +83,8 @@ h1, h2{
 }
 .viz-scale tableau-viz {
     display: block;
+    width: 2200px;
+    height: 1250px;
     transform: scale(0.375);
     transform-origin: top left;
 }
