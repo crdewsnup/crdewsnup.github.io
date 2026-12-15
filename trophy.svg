@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
+  <title id="t">Fantasy football championship trophy on a football field</title>
+  <rect width="400" height="300" fill="#1f6b33"/>
+  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="3">
+    <line x1="0" y1="60" x2="400" y2="60"/>
+    <line x1="0" y1="120" x2="400" y2="120"/>
+    <line x1="0" y1="180" x2="400" y2="180"/>
+    <line x1="0" y1="240" x2="400" y2="240"/>
+  </g>
+  <g fill="#ffffff" fill-opacity=".6" font-family="Arial, sans-serif" font-weight="bold" font-size="20">
+    <text x="20" y="55">10</text><text x="20" y="115">20</text><text x="20" y="175">30</text><text x="20" y="235">40</text>
+    <text x="355" y="55">10</text><text x="355" y="115">20</text><text x="355" y="175">30</text><text x="355" y="235">40</text>
+  </g>
+  <!-- trophy -->
+  <ellipse cx="200" cy="268" rx="80" ry="10" fill="#000" opacity=".25"/>
+  <rect x="140" y="235" width="120" height="30" rx="4" fill="#5a3d1e"/>
+  <rect x="155" y="242" width="90" height="14" rx="2" fill="#d4af37"/>
+  <rect x="185" y="190" width="30" height="45" fill="#d4af37"/>
+  <path d="M130 70 H270 V120 C270 165 235 192 200 192 C165 192 130 165 130 120 Z" fill="#e8c34a" stroke="#b8921f" stroke-width="4"/>
+  <path d="M130 85 C95 85 95 140 140 145" fill="none" stroke="#d4af37" stroke-width="10" stroke-linecap="round"/>
+  <path d="M270 85 C305 85 305 140 260 145" fill="none" stroke="#d4af37" stroke-width="10" stroke-linecap="round"/>
+  <!-- football on trophy -->
+  <ellipse cx="200" cy="125" rx="38" ry="22" fill="#8b4513" stroke="#5a2d0c" stroke-width="3"/>
+  <line x1="182" y1="125" x2="218" y2="125" stroke="#fff" stroke-width="3"/>
+  <g stroke="#fff" stroke-width="2.5">
+    <line x1="188" y1="119" x2="188" y2="131"/><line x1="196" y1="119" x2="196" y2="131"/>
+    <line x1="204" y1="119" x2="204" y2="131"/><line x1="212" y1="119" x2="212" y2="131"/>
+  </g>
+  <text x="200" y="40" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Arial, sans-serif" font-size="26" font-weight="bold">LEAGUE CHAMPION</text>
+</svg>
