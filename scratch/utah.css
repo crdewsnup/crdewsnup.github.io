@@ -2,7 +2,7 @@ body{
     background-color:white;
     /* Rice-Eccles Stadium photo behind the page, with a white layer on top so text stays readable */
     background-image: linear-gradient(rgba(255,255,255,0.78), rgba(255,255,255,0.78)),
-        url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ken-Garff-Red-Zone-at-Rice-Eccles-Stadium-4_081121.jpg/1920px-Ken-Garff-Red-Zone-at-Rice-Eccles-Stadium-4_081121.jpg");
+        url("images/stadium.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
