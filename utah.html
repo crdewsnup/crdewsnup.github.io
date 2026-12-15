@@ -100,5 +100,17 @@
     <div id="footer">
         <p>By Christian Dewsnup</p>
     </div>
+    <!-- Shrinks the 2200px-wide Tableau dashboard to fit the width of its card -->
+    <script>
+        const vizBox = document.querySelector('.viz-scale');
+        const viz = vizBox.querySelector('tableau-viz');
+        function fitViz() {
+            const scale = vizBox.clientWidth / 2200;
+            viz.style.transform = 'scale(' + scale + ')';
+            vizBox.style.height = (1250 * scale) + 'px';
+        }
+        fitViz();
+        window.addEventListener('resize', fitViz);
+    </script>
 </body>
 </html>
