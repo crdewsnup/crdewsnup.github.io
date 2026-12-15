@@ -3,64 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fantasy Snake: Draft Day</title>
+<title>Holy War Snake</title>
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #0f2417;
-    color: #f2f2f2;
-    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
   }
-  header { text-align: center; padding: 16px 10px 4px; }
-  header h1 { margin: 0; color: #f5c542; letter-spacing: 1px; }
-  header p { margin: 4px 0 0; color: #b9cbbf; font-size: .95em; }
-  header a { color: #7fd1ff; }
-  .layout { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start; padding: 14px; }
+  header {
+    width: 100%;
+    background: #CC0000;
+    color: #ffffff;
+    text-align: center;
+    padding: 16px 10px;
+  }
+  header h1 { margin: 0; font-size: 2em; letter-spacing: 1px; }
+  header p { margin: 6px 0 0; }
+  nav { width: 100%; background: #000000; text-align: center; padding: 10px; }
+  nav a { color: #ffffff; font-weight: bold; text-decoration: none; }
+  .layout { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-items: flex-start; padding: 18px 12px; }
   .board-wrap { position: relative; }
   canvas {
     display: block;
     width: min(92vw, 480px);
     height: min(92vw, 480px);
-    border: 5px solid #f5c542;
+    border: 6px solid #CC0000;
     border-radius: 8px;
-    background: #1f6b33;
     touch-action: none;
   }
   .overlay {
-    position: absolute; inset: 5px;
+    position: absolute; inset: 6px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: rgba(8, 20, 12, .86); border-radius: 4px; text-align: center; padding: 20px;
+    background: rgba(0, 0, 0, .85); color: #ffffff;
+    border-radius: 3px; text-align: center; padding: 20px;
   }
   .overlay.hidden { display: none; }
-  .overlay h2 { color: #f5c542; margin: 0 0 8px; font-size: 1.8em; }
-  .overlay p { margin: 6px 0; max-width: 340px; }
+  .overlay h2 { color: #ff4d4d; margin: 0 0 8px; font-size: 1.8em; }
+  .overlay p { margin: 6px 0; max-width: 340px; line-height: 1.4; }
   button {
     font-family: inherit; font-weight: bold; font-size: 1em;
-    background: #f5c542; color: #0f2417; border: none; border-radius: 6px;
-    padding: 10px 20px; cursor: pointer; margin-top: 10px;
+    background: #CC0000; color: #ffffff; border: none; border-radius: 6px;
+    padding: 12px 22px; cursor: pointer; margin-top: 10px;
   }
-  button:hover { background: #fff; }
+  button:hover { background: #ff1a1a; }
   .panel {
-    width: min(92vw, 260px);
-    background: #183823; border-left: 6px solid #f5c542; border-radius: 8px; padding: 14px 18px;
+    width: min(92vw, 270px);
+    background: #f2f2f2; border-left: 6px solid #CC0000; border-radius: 8px;
+    padding: 14px 18px;
   }
-  .panel h3 { margin: 0 0 6px; color: #f5c542; }
-  .stat { display: flex; justify-content: space-between; margin: 4px 0; font-size: 1.05em; }
-  .stat b { color: #f5c542; }
-  .lineup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 14px; }
-  .slot {
+  .panel h3 { margin: 0 0 8px; color: #CC0000; }
+  .scoreboard { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 1.1em; margin-bottom: 12px; }
+  .scoreboard b { text-align: right; }
+  .utah { color: #CC0000; font-weight: bold; }
+  .byu { color: #002E5D; font-weight: bold; }
+  .drive { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 14px; }
+  .down {
     text-align: center; padding: 8px 0; border-radius: 6px; font-weight: bold;
-    border: 2px dashed #4d7a5c; color: #6f9a7c;
+    border: 2px dashed #b3b3b3; color: #999999; background: #ffffff;
   }
-  .slot.filled { border-style: solid; color: #0f2417; }
-  .legend { font-size: .88em; line-height: 1.7; color: #d8e8dc; }
-  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  .log { min-height: 1.4em; color: #f5c542; font-weight: bold; text-align: center; margin-top: 8px; }
+  .down.done { border-style: solid; border-color: #CC0000; background: #CC0000; color: #ffffff; }
+  .legend { font-size: .9em; line-height: 1.8; }
+  .dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
+  .log { min-height: 1.5em; color: #CC0000; font-weight: bold; text-align: center; margin-top: 8px; }
+  .hint { text-align: center; font-size: .85em; color: #666666; }
   .dpad { display: grid; grid-template-columns: repeat(3, 56px); gap: 6px; justify-content: center; margin-top: 10px; }
   .dpad button { margin: 0; padding: 12px 0; }
   .dpad .blank { visibility: hidden; }
@@ -70,45 +81,45 @@
 <body>
 
 <header>
-  <h1>🏈 Fantasy Snake: Draft Day</h1>
-  <p>Draft a full lineup to score a touchdown. Avoid the defense and the sideline.
-     &middot; <a href="utah.html">Back to my Utah page</a></p>
+  <h1>Holy War Snake</h1>
+  <p>Move the chains, score touchdowns, and stay away from BYU.</p>
 </header>
+<nav><a href="utah.html">&larr; Back to my Utah page</a></nav>
 
 <div class="layout">
   <div class="board-wrap">
-    <canvas id="board" width="480" height="480" aria-label="Fantasy Snake game board"></canvas>
+    <canvas id="board" width="480" height="480" aria-label="Holy War Snake game board"></canvas>
     <div class="overlay" id="overlay">
-      <h2 id="ovTitle">Draft Day</h2>
-      <p id="ovText">Use the arrow keys or WASD (or swipe on a phone). Pick up players to fill your lineup: QB, 2 RB, 2 WR, TE. A full lineup is a <b>touchdown</b> worth bonus points and starts a new week. Each new week brings another defender.</p>
-      <button id="startBtn">Start the draft</button>
+      <h2 id="ovTitle">Kickoff!</h2>
+      <p id="ovText">You are the Utah offense. Use the arrow keys or WASD (or swipe on a phone). Grab 4 first-down markers to score a <b>touchdown</b>. Grab the white Block U for a quick <b>field goal</b>. Every touchdown brings another BYU defender, so watch out!</p>
+      <button id="startBtn">Kick off</button>
     </div>
   </div>
 
   <div class="panel">
     <h3>Scoreboard</h3>
-    <div class="stat"><span>Fantasy points</span><b id="score">0</b></div>
-    <div class="stat"><span>Week</span><b id="week">1</b></div>
-    <div class="stat"><span>Touchdowns</span><b id="tds">0</b></div>
-    <div class="stat"><span>Season best</span><b id="best">0</b></div>
+    <div class="scoreboard">
+      <span class="utah">UTAH</span><b class="utah" id="score">0</b>
+      <span class="byu">BYU</span><b class="byu">0</b>
+      <span>Touchdowns</span><b id="tds">0</b>
+      <span>Best score</span><b id="best">0</b>
+    </div>
 
-    <h3 style="margin-top:14px;">This week's lineup</h3>
-    <div class="lineup" id="lineup"></div>
+    <h3>This drive</h3>
+    <div class="drive" id="drive"></div>
 
     <div class="legend">
-      <div><span class="dot" style="background:#3b82f6"></span>QB: 6 pts</div>
-      <div><span class="dot" style="background:#f97316"></span>RB: 4 pts</div>
-      <div><span class="dot" style="background:#a855f7"></span>WR: 4 pts</div>
-      <div><span class="dot" style="background:#eab308"></span>TE: 3 pts</div>
-      <div><span class="dot" style="background:#ffffff"></span>Waiver gem: 10 pts, any open slot (disappears fast)</div>
-      <div><span class="dot" style="background:#dc2626"></span>Defender: avoid! The blitzing linebacker chases you</div>
+      <div><span class="dot" style="background:#ffcc00"></span>First down: move the chains</div>
+      <div><span class="dot" style="background:#ffffff;border:2px solid #CC0000"></span>Block U: field goal, 3 pts (disappears fast)</div>
+      <div><span class="dot" style="background:#002E5D"></span>BYU defender: avoid!</div>
+      <div><span class="dot" style="background:#5b8ccf"></span>Cosmo: chases you after 3 TDs</div>
     </div>
     <div class="log" id="log"></div>
-    <div style="text-align:center; font-size:.85em; color:#9fb5a6;">Space = pause</div>
+    <div class="hint">Space = timeout (pause)</div>
 
     <div class="dpad" aria-label="Touch controls">
-      <span class="blank"></span><button data-dir="up">▲</button><span class="blank"></span>
-      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+      <span class="blank"></span><button data-dir="up">&#9650;</button><span class="blank"></span>
+      <button data-dir="left">&#9664;</button><button data-dir="down">&#9660;</button><button data-dir="right">&#9654;</button>
     </div>
   </div>
 </div>
@@ -118,65 +129,38 @@
   // ---------- Setup ----------
   const canvas = document.getElementById('board');
   const ctx = canvas.getContext('2d');
-  const GRID = 20;                         // 20 x 20 field
-  const CELL = canvas.width / GRID;        // 24px per cell
-
-  const POS = {
-    QB: { color: '#3b82f6', pts: 6 },
-    RB: { color: '#f97316', pts: 4 },
-    WR: { color: '#a855f7', pts: 4 },
-    TE: { color: '#eab308', pts: 3 }
-  };
-  const LINEUP_TEMPLATE = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE'];
-  const TD_BONUS = 50;
+  const GRID = 20;                      // the field is 20 x 20 squares
+  const CELL = canvas.width / GRID;     // 24 pixels per square
+  const DOWNS_PER_TD = 4;               // first downs needed to score
 
   const el = id => document.getElementById(id);
   const overlay = el('overlay'), ovTitle = el('ovTitle'), ovText = el('ovText'), startBtn = el('startBtn');
 
-  let snake, dir, nextDir, players, defenders, linebacker, gem;
-  let score, week, tds, lineup, tickMs, timer, running, paused, tickCount, gemTimer;
+  let snake, dir, nextDir, marker, defenders, cosmo, blockU, blockUTimer;
+  let score, tds, downs, tickMs, timer, running, paused, tickCount;
 
-  // High score saved in the browser if storage is available
-  function loadBest() { try { return Number(localStorage.getItem('fantasySnakeBest')) || 0; } catch (e) { return 0; } }
-  function saveBest(v) { try { localStorage.setItem('fantasySnakeBest', String(v)); } catch (e) {} }
+  // Best score is saved in the browser when storage is available
+  function loadBest() { try { return Number(localStorage.getItem('holyWarSnakeBest')) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { localStorage.setItem('holyWarSnakeBest', String(v)); } catch (e) {} }
   let best = loadBest();
   el('best').textContent = best;
 
   // ---------- Helpers ----------
-  const same = (a, b) => a.x === b.x && a.y === b.y;
+  const same = (a, b) => a && b && a.x === b.x && a.y === b.y;
   const rand = n => Math.floor(Math.random() * n);
 
-  function occupied(cell) {
-    return snake.some(s => same(s, cell)) ||
-           players.some(p => same(p, cell)) ||
-           defenders.some(d => same(d, cell)) ||
-           (linebacker && same(linebacker, cell)) ||
-           (gem && same(gem, cell));
+  function taken(c) {
+    return snake.some(s => same(s, c)) || defenders.some(d => same(d, c)) ||
+           same(marker, c) || same(cosmo, c) || same(blockU, c);
   }
 
-  function freeCell(minDistFromHead = 0) {
+  function freeCell(minDist = 0) {
     for (let i = 0; i < 500; i++) {
       const c = { x: rand(GRID), y: rand(GRID) };
       const h = snake[0];
-      if (!occupied(c) && Math.abs(c.x - h.x) + Math.abs(c.y - h.y) >= minDistFromHead) return c;
+      if (!taken(c) && Math.abs(c.x - h.x) + Math.abs(c.y - h.y) >= minDist) return c;
     }
     return null;
-  }
-
-  function openSlots() {
-    // positions still needed this week
-    const need = [...LINEUP_TEMPLATE];
-    lineup.forEach(p => { const i = need.indexOf(p); if (i > -1) need.splice(i, 1); });
-    return need;
-  }
-
-  function spawnPlayer() {
-    const need = openSlots();
-    // Mostly spawn positions you still need, sometimes a random one (a "reach")
-    const pool = need.length && Math.random() < 0.75 ? need : Object.keys(POS);
-    const type = pool[rand(pool.length)];
-    const c = freeCell(3);
-    if (c) players.push({ ...c, type });
   }
 
   function say(msg) {
@@ -185,40 +169,28 @@
     say.t = setTimeout(() => (el('log').textContent = ''), 1800);
   }
 
-  function renderLineup() {
-    const box = el('lineup');
-    box.innerHTML = '';
-    const filled = [...lineup];
-    LINEUP_TEMPLATE.forEach(pos => {
-      const div = document.createElement('div');
-      div.className = 'slot';
-      const i = filled.indexOf(pos);
-      if (i > -1) {
-        filled.splice(i, 1);
-        div.classList.add('filled');
-        div.style.background = POS[pos].color;
-      }
-      div.textContent = pos;
-      box.appendChild(div);
-    });
-  }
-
   function updateHUD() {
     el('score').textContent = score;
-    el('week').textContent = week;
     el('tds').textContent = tds;
     el('best').textContent = best;
-    renderLineup();
+    const box = el('drive');
+    box.innerHTML = '';
+    for (let i = 1; i <= DOWNS_PER_TD; i++) {
+      const d = document.createElement('div');
+      d.className = 'down' + (i <= downs ? ' done' : '');
+      d.textContent = i === DOWNS_PER_TD ? 'TD' : i + (i === 1 ? 'st' : i === 2 ? 'nd' : 'rd');
+      box.appendChild(d);
+    }
   }
 
   // ---------- Game flow ----------
   function reset() {
     snake = [{ x: 5, y: 10 }, { x: 4, y: 10 }, { x: 3, y: 10 }];
     dir = { x: 1, y: 0 }; nextDir = dir;
-    players = []; defenders = []; linebacker = null; gem = null;
-    score = 0; week = 1; tds = 0; lineup = [];
-    tickMs = 140; tickCount = 0; gemTimer = 0;
-    for (let i = 0; i < 3; i++) spawnPlayer();
+    defenders = []; cosmo = null; blockU = null; marker = null;
+    score = 0; tds = 0; downs = 0;
+    tickMs = 140; tickCount = 0; blockUTimer = 0;
+    marker = freeCell(3);
     updateHUD();
   }
 
@@ -234,39 +206,40 @@
     timer = setTimeout(() => { if (running && !paused) step(); if (running) loop(); }, tickMs);
   }
 
-  function newWeek() {
-    tds++; week++;
-    score += TD_BONUS;
-    lineup = [];
-    say(`TOUCHDOWN! +${TD_BONUS} - Week ${week} kicks off`);
-    // Each new week: one more defender, slightly faster game
-    const d = freeCell(5); if (d) defenders.push(d);
-    if (week === 3) { linebacker = freeCell(8); say('TOUCHDOWN! A linebacker is now blitzing!'); }
-    tickMs = Math.max(65, tickMs - 10);
+  function touchdown() {
+    tds++;
+    score += 7;
+    downs = 0;
+    say('TOUCHDOWN UTES! +7');
+    const d = freeCell(5);              // BYU adds a defender after every score
+    if (d) defenders.push(d);
+    if (tds === 3) { cosmo = freeCell(8); say('TOUCHDOWN! Cosmo is blitzing!'); }
+    tickMs = Math.max(65, tickMs - 10); // the game gets faster
   }
 
   function gameOver(reason) {
     running = false;
-    if (score > best) { best = score; saveBest(best); }
+    const newBest = score > best;
+    if (newBest) { best = score; saveBest(best); }
     updateHUD();
     ovTitle.textContent = reason;
-    ovText.innerHTML = `Final: <b>${score}</b> fantasy points, ${tds} touchdown${tds === 1 ? '' : 's'}, made it to week ${week}.` +
-      (score >= best && score > 0 ? '<br>🏆 New season best!' : '');
+    ovText.innerHTML = 'Final score: <b>Utah ' + score + ', BYU 0</b><br>' +
+      tds + ' touchdown' + (tds === 1 ? '' : 's') + '.' + (newBest ? '<br>New best score! Go Utes!' : '');
     startBtn.textContent = 'Play again';
     overlay.classList.remove('hidden');
   }
 
-  function moveLinebacker() {
-    // Moves one step toward the snake's head every other tick
-    if (!linebacker || tickCount % 2) return;
+  function moveCosmo() {
+    // Cosmo takes one step toward the football every other tick
+    if (!cosmo || tickCount % 2) return;
     const h = snake[0];
-    const dx = Math.sign(h.x - linebacker.x), dy = Math.sign(h.y - linebacker.y);
-    const opts = [];
-    if (dx) opts.push({ x: linebacker.x + dx, y: linebacker.y });
-    if (dy) opts.push({ x: linebacker.x, y: linebacker.y + dy });
-    for (const o of opts.sort(() => Math.random() - 0.5)) {
-      const blocked = defenders.some(d => same(d, o)) || players.some(p => same(p, o)) || (gem && same(gem, o));
-      if (!blocked) { linebacker = o; return; }
+    const dx = Math.sign(h.x - cosmo.x), dy = Math.sign(h.y - cosmo.y);
+    const options = [];
+    if (dx) options.push({ x: cosmo.x + dx, y: cosmo.y });
+    if (dy) options.push({ x: cosmo.x, y: cosmo.y + dy });
+    for (const o of options.sort(() => Math.random() - 0.5)) {
+      const blocked = defenders.some(d => same(d, o)) || same(marker, o) || same(blockU, o);
+      if (!blocked) { cosmo = o; return; }
     }
   }
 
@@ -275,50 +248,38 @@
     dir = nextDir;
     const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
-    // Out of bounds = sideline
-    if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) return gameOver('Stepped out of bounds!');
-    // Running into your own team
+    if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) return gameOver('Out of bounds!');
     if (snake.slice(0, -1).some(s => same(s, head))) return gameOver('Tripped over your own blocker!');
-    // Running into the defense
-    if (defenders.some(d => same(d, head)) || (linebacker && same(linebacker, head))) return gameOver('Sacked!');
+    if (defenders.some(d => same(d, head)) || same(cosmo, head)) return gameOver('Sacked by BYU!');
 
     snake.unshift(head);
     let grew = false;
 
-    // Picked up a player?
-    const pi = players.findIndex(p => same(p, head));
-    if (pi > -1) {
-      const p = players.splice(pi, 1)[0];
+    // Picked up a first-down marker?
+    if (same(marker, head)) {
       grew = true;
-      score += POS[p.type].pts;
-      if (openSlots().includes(p.type)) {
-        lineup.push(p.type);
-        say(`Drafted a ${p.type} (+${POS[p.type].pts})`);
-      } else {
-        say(`Bench ${p.type} (+${POS[p.type].pts}) - slot already filled`);
-      }
-      spawnPlayer();
-      if (lineup.length === LINEUP_TEMPLATE.length) newWeek();
+      downs++;
+      if (downs >= DOWNS_PER_TD) touchdown();
+      else say('First down! Move the chains');
+      marker = freeCell(3);
     }
 
-    // Picked up a waiver-wire gem?
-    if (gem && same(gem, head)) {
+    // Picked up the Block U?
+    if (same(blockU, head)) {
       grew = true;
-      score += 10;
-      const need = openSlots();
-      if (need.length) { lineup.push(need[0]); say(`Waiver gem! Filled ${need[0]} (+10)`); }
-      gem = null;
-      if (lineup.length === LINEUP_TEMPLATE.length) newWeek();
+      score += 3;
+      blockU = null;
+      say('Field goal is good! +3');
     }
 
     if (!grew) snake.pop();
 
-    // Waiver gem appears now and then and expires
-    if (gem) { if (--gemTimer <= 0) gem = null; }
-    else if (Math.random() < 0.015) { gem = freeCell(4); gemTimer = 45; }
+    // The Block U shows up now and then, then disappears
+    if (blockU) { if (--blockUTimer <= 0) blockU = null; }
+    else if (Math.random() < 0.015) { blockU = freeCell(4); blockUTimer = 45; }
 
-    moveLinebacker();
-    if (linebacker && snake.some(s => same(s, linebacker))) return gameOver('Sacked by the linebacker!');
+    moveCosmo();
+    if (cosmo && snake.some(s => same(s, cosmo))) return gameOver('Sacked by Cosmo!');
 
     updateHUD();
     draw();
@@ -326,40 +287,46 @@
 
   // ---------- Drawing ----------
   function drawField() {
-    ctx.fillStyle = '#1f6b33';
+    ctx.fillStyle = '#2e7d32';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    // alternating turf stripes
-    ctx.fillStyle = '#237439';
+    ctx.fillStyle = '#338a37';                     // turf stripes
     for (let i = 0; i < GRID; i += 4) ctx.fillRect(i * CELL, 0, CELL * 2, canvas.height);
-    // yard lines
-    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.fillStyle = 'rgba(204, 0, 0, .55)';        // Utah red end zones
+    ctx.fillRect(0, 0, CELL, canvas.height);
+    ctx.fillRect(canvas.width - CELL, 0, CELL, canvas.height);
+    ctx.strokeStyle = 'rgba(255,255,255,.45)';     // yard lines
     ctx.lineWidth = 2;
     for (let i = 4; i < GRID; i += 4) {
       ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
     }
+    // Block U at midfield
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    ctx.font = 'bold 120px Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('U', canvas.width / 2, canvas.height / 2 + 6);
   }
 
-  function circle(c, color, label, labelColor = '#fff') {
-    const cx = c.x * CELL + CELL / 2, cy = c.y * CELL + CELL / 2;
-    ctx.fillStyle = color;
+  function centerOf(c) { return [c.x * CELL + CELL / 2, c.y * CELL + CELL / 2]; }
+
+  function circle(c, fill, label, labelColor, stroke) {
+    const [cx, cy] = centerOf(c);
+    ctx.fillStyle = fill;
     ctx.beginPath(); ctx.arc(cx, cy, CELL / 2 - 2, 0, Math.PI * 2); ctx.fill();
-    if (label) {
-      ctx.fillStyle = labelColor;
-      ctx.font = 'bold 10px Trebuchet MS, Arial';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, cx, cy + 1);
-    }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = labelColor;
+    ctx.font = 'bold 11px Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, cy + 1);
   }
 
   function drawFootball(c) {
-    const cx = c.x * CELL + CELL / 2, cy = c.y * CELL + CELL / 2;
+    const [cx, cy] = centerOf(c);
     ctx.save();
     ctx.translate(cx, cy);
-    const ang = Math.atan2(dir.y, dir.x);
-    ctx.rotate(ang);
+    ctx.rotate(Math.atan2(dir.y, dir.x));
     ctx.fillStyle = '#8b4513';
     ctx.beginPath(); ctx.ellipse(0, 0, CELL / 2, CELL / 3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.stroke();
     for (let i = -3; i <= 3; i += 3) { ctx.beginPath(); ctx.moveTo(i, -3); ctx.lineTo(i, 3); ctx.stroke(); }
     ctx.restore();
@@ -367,38 +334,37 @@
 
   function draw() {
     drawField();
-    // body = blockers in team colors
+    // Blockers in Utah red and white jerseys
     snake.slice(1).forEach((s, i) => {
-      ctx.fillStyle = i % 2 ? '#e5e7eb' : '#f5c542';
+      ctx.fillStyle = i % 2 ? '#ffffff' : '#CC0000';
       ctx.fillRect(s.x * CELL + 3, s.y * CELL + 3, CELL - 6, CELL - 6);
     });
     drawFootball(snake[0]);
-    players.forEach(p => circle(p, POS[p.type].color, p.type, p.type === 'TE' ? '#000' : '#fff'));
-    if (gem) circle(gem, gemTimer % 4 < 2 ? '#ffffff' : '#fde68a', '★', '#0f2417');
+    if (marker) circle(marker, '#ffcc00', '1st', '#000000');
+    if (blockU) circle(blockU, blockUTimer % 4 < 2 ? '#ffffff' : '#ffd6d6', 'U', '#CC0000', '#CC0000');
     defenders.forEach(d => {
-      ctx.fillStyle = '#dc2626';
+      ctx.fillStyle = '#002E5D';
       ctx.fillRect(d.x * CELL + 2, d.y * CELL + 2, CELL - 4, CELL - 4);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('D', d.x * CELL + CELL / 2, d.y * CELL + CELL / 2 + 1);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px Arial';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Y', d.x * CELL + CELL / 2, d.y * CELL + CELL / 2 + 1);
     });
-    if (linebacker) circle(linebacker, '#7f1d1d', 'LB');
+    if (cosmo) circle(cosmo, '#5b8ccf', 'C', '#ffffff', '#002E5D');
   }
 
   // ---------- Controls ----------
-  const DIRS = {
-    up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
-  };
+  const DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
   function turn(name) {
     const d = DIRS[name];
     if (!d || !running) return;
-    if (d.x === -dir.x && d.y === -dir.y) return; // no reversing into yourself
+    if (d.x === -dir.x && d.y === -dir.y) return;   // can't reverse into yourself
     nextDir = d;
   }
 
   document.addEventListener('keydown', e => {
-    const map = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
-                  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
-    if (map[e.code]) { e.preventDefault(); turn(map[e.code]); }
+    const keys = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
+                   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+    if (keys[e.code]) { e.preventDefault(); turn(keys[e.code]); }
     if (e.code === 'Space') {
       e.preventDefault();
       if (!running) { start(); return; }
@@ -408,8 +374,7 @@
     if (e.code === 'Enter' && !running) start();
   });
 
-  document.querySelectorAll('.dpad button').forEach(b =>
-    b.addEventListener('click', () => turn(b.dataset.dir)));
+  document.querySelectorAll('.dpad button').forEach(b => b.addEventListener('click', () => turn(b.dataset.dir)));
 
   let touchStart = null;
   canvas.addEventListener('touchstart', e => { const t = e.touches[0]; touchStart = { x: t.clientX, y: t.clientY }; }, { passive: true });
@@ -423,7 +388,7 @@
 
   startBtn.addEventListener('click', start);
 
-  // Draw the opening field behind the start screen
+  // Draw the field behind the start screen
   reset();
   draw();
 })();
