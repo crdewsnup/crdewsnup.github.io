@@ -86,3 +86,8 @@ h1, h2{
     height: 1250px;
     transform-origin: top left;
 }
+
+/* keeps the video inside its card on small screens */
+iframe {
+    max-width: 100%;
+}
